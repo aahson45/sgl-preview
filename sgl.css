@@ -1,6 +1,9 @@
 /* SGL page CSS: only what the kit lacks. The client's logo is a wide image, not a mark and a name. */
-.nav__logo img { height: 46px; width: auto; }
-@media (max-width: 639px) { .nav__logo img { height: 36px; } }
+/* the client asked for a bigger logo, its "Southeastern Gemological Lab & Training" line readable: a taller header */
+:root { --nav: 120px; }
+.nav__logo img { height: 96px; width: auto; }
+@media (max-width: 1023px) { :root { --nav: 96px; } .nav__logo img { height: 76px; } }
+@media (max-width: 639px) { :root { --nav: 88px; } .nav__logo img { height: 72px; } }
 .footer__logo img { height: 64px; width: auto; }
 /* legal pages: running text in one measure */
 .prose { max-width: 62ch; }
@@ -50,3 +53,11 @@
 @media (prefers-reduced-motion: reduce) { .lit::after { display: none; } }
 @media (max-width: 639px) { #services .panel { --p-h: 150px; } }
 @media (min-width: 640px) and (max-width: 1023px) { #services { --h: 2; } }
+address { font-style: normal; }
+.footer__address { margin-top: var(--s-4); color: var(--muted); line-height: 1.6; }
+/* knowledge cards: a large faint numeral on its own layer behind the text (it drifts with the cursor, sgl.js) */
+.know { position: relative; overflow: hidden; display: grid; align-content: start; gap: var(--s-3); padding-top: var(--s-8); }
+.know__num { position: absolute; top: -.12em; right: .08em; z-index: 0; font-family: var(--font-display); font-size: clamp(88px, 9vw, 140px);
+  line-height: 1; color: var(--p-accent); opacity: .14; font-variant-numeric: lining-nums; pointer-events: none; }
+.know > :not(.know__num) { position: relative; z-index: 1; }
+.footer__address, .footer__address a, #enquiry dd a { overflow-wrap: anywhere; }
